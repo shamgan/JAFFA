@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-j1X5xcuOhnecvBalcsIyPxiYRyxpMXwDDmE/6Q8D/PM='; style-src 'unsafe-inline'; img-src data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-n878QXmrzWdaB0q7ZNYQmvNflJD13aOtx2F3gtzzSvI='; style-src 'unsafe-inline'; img-src 'self' data: https://wayback.maptiles.arcgis.com https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>יפו, מפת הסיור</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -695,7 +695,13 @@ main{position:relative;flex:1;min-height:0}
 .tools{position:absolute;z-index:900;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 .tools button{pointer-events:auto;min-height:48px;border-radius:24px;border:0;padding:0 18px;font-weight:700;background:#fff;color:var(--g);box-shadow:0 2px 8px #0005}
 #sky[aria-pressed=true]{background:#23312d;color:#fff}.sat .base>:not(text){display:none}.sat #map{background:#2c3a33}
-@media(max-width:420px){.tools button{padding:0 14px}}.leaflet-control-attribution{font-size:11px;max-width:min(300px,72vw)}
+.tools{gap:8px}.tools button{line-height:1.15}@media(max-width:420px){.tools button{padding:0 10px;font-size:14.5px}#gps{flex:0 1 auto}}
+#then{background:#7a4a12;color:#fff}
+#era{left:0;right:0;bottom:0;border-radius:16px 16px 0 0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -2px 14px #0004}
+#era h2{font-size:22px;line-height:1.1;margin:0;padding-left:44px;color:#7a4a12}#era p{margin:2px 0 8px;font-size:14px;line-height:1.3;padding-left:44px;color:#46554f}
+.ys{display:flex;gap:6px}.ys button{flex:1;min-width:0;min-height:44px;padding:0;border:1px solid #cdbfa9;border-radius:10px;background:#faf6ee;color:#4d3414;font-weight:700;font-size:15px}.ys button[aria-pressed=true]{background:#7a4a12;border-color:#7a4a12;color:#fff}
+.f{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:600}.f input{flex:1;min-width:0;height:40px;margin:0;accent-color:#7a4a12}
+.past .pt:not(.st):not(.br),.past #sky,.past #leg,.past #then{display:none}.past .tools{bottom:calc(var(--era,0px) + 10px)}.leaflet-control-attribution{font-size:11px;max-width:min(300px,72vw)}
 #gps{background:#1a62c4;color:#fff}#gps[aria-pressed=true]{background:#fff;color:#1a62c4;box-shadow:0 0 0 3px #1a62c4,0 2px 8px #0005}
 .card{position:absolute;z-index:1000;background:#fff;border-radius:14px;box-shadow:0 3px 18px #0006;padding:14px 16px}
 #sheet{left:10px;right:10px;bottom:10px;max-width:460px;margin:auto}
@@ -718,12 +724,12 @@ nav small{display:none}
 body{display:grid;grid-template:auto minmax(0,1fr)/minmax(230px,320px) minmax(0,1fr)}header{grid-column:1/-1}
 nav{grid-row:2;grid-column:1;flex-direction:column;overflow:hidden auto;padding:12px;border:0;border-left:1px solid #cdd8d2;scrollbar-width:thin}main{grid-row:2;grid-column:2}
 nav button{width:100%;grid-template-columns:auto 1fr;column-gap:12px;padding:8px 12px}nav time{justify-self:start;grid-column:2}nav span{white-space:normal}
-#sheet{right:auto;left:12px;bottom:12px;width:340px}}
+#sheet{right:auto;left:12px;bottom:12px;width:340px}#era{right:auto;left:12px;bottom:12px;width:380px;border-radius:14px;padding-bottom:10px}.past .tools{bottom:calc(var(--era,0px) + 22px)}}
 @media(min-width:900px) and (min-height:521px){
 header{padding:12px 24px}h1{font-size:26px}header span{font-size:18px}
 nav button{min-height:64px}nav button:hover{background:#fff;border-color:var(--g)}nav b{width:36px;height:36px;font-size:19px}nav span{font-size:17px}nav time{font-size:16px}
 nav small{display:block;grid-column:2;font-size:14px;color:#46554f}nav .br b{grid-row:span 3}
-#leg{display:none}#legend,#legend[hidden]{display:block!important;bottom:12px;right:12px;width:190px}.tools{right:auto;bottom:12px}#sheet{left:12px}
+#leg{display:none}#legend,#legend[hidden]{display:block!important;bottom:12px;right:12px;width:190px}.tools{right:auto;bottom:12px}#sheet{left:12px}.past .tools{bottom:calc(var(--era,0px) + 22px)}
 .pt:hover b{transform:scale(1.1)}#gps:hover,a.go:hover{filter:brightness(1.1)}}
 @media(orientation:landscape) and (max-height:520px){header{padding-block:4px}h1{font-size:17px}nav button{min-height:48px}#legend{bottom:66px;max-height:calc(100% - 74px);overflow:auto}#legend li{min-height:26px}}
 /* upright phone, start view: the whole map across the top, buttons under it, stations as a list */
@@ -735,12 +741,14 @@ nav small{display:block;grid-column:2;font-size:14px;color:#46554f}nav .br b{gri
 body:not(.over) .all{width:auto!important;display:flex;gap:6px;padding:0 10px;font-size:15px!important;font-weight:700}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header><h1>יפו, מפת הסיור</h1><span dir="ltr">25.12.26</span></header>
+<header><h1>יפו, מפת הסיור</h1></header>
 <main><div id="map" role="application" aria-label="מפת הסיור ביפו"></div>
-<div class="tools"><button id="gps" aria-pressed="false">המיקום שלי</button><button id="sky" aria-pressed="false">לוויין</button><button id="leg" aria-expanded="false" aria-controls="legend">מקרא</button></div>
+<div class="tools"><button id="gps" aria-pressed="false">המיקום שלי</button><button id="then" aria-expanded="false" aria-controls="era">יפו של פעם</button><button id="sky" aria-pressed="false">לוויין</button><button id="leg" aria-expanded="false" aria-controls="legend">מקרא</button></div>
 <div id="legend" class="card" hidden><ul></ul></div>
 <div id="msg" class="card" role="status" hidden><span></span><button class="x" aria-label="סגירת ההודעה">×</button></div>
 <section id="sheet" class="card" aria-live="polite" hidden><h2 tabindex="-1"></h2><p class="t"><time></time></p><p class="d"></p><a class="go" target="_blank" rel="noopener noreferrer">ניווט ב-Google Maps</a><button class="x" aria-label="סגירה">×</button></section>
+<section id="era" class="card" aria-label="יפו לאורך השנים" hidden><h2></h2><p class="c"></p><div class="ys" role="group" aria-label="בחירת שנה"></div>
+<label class="f"><span class="a"></span><input type="range" min="0" max="100" value="0" aria-label="מעבר בין המפה הישנה למפה של היום"><span>המפה היום</span></label><button class="x" aria-label="סגירה וחזרה למפה">×</button></section>
 </main><nav aria-label="תחנות הסיור"></nav>
 <noscript>כדי לראות את המפה צריך להפעיל JavaScript בדפדפן.</noscript>
 <template id="base"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 626" preserveAspectRatio="none" aria-hidden="true"><rect width="880" height="626" fill="#ddeef0"/><path fill-rule="evenodd" fill="#f7f5ef" stroke-width="0.3" stroke="#c8d5d1" d="M 311.2 694.5 L 293.4 700.2 L 291.5 711.3 L 299.7 703.6 L 308.3 714.7 L 326.2 726 L 342.1 726 L 343.5 723.8 L 347.3 713.2 L 340.6 706 L 328.6 699.8 Z M 311.2 694.5 " transform="matrix(1, 0, 0, -1, -32, 726)"/>
@@ -1732,19 +1740,19 @@ const PTS=[{"c": "st", "k": "1", "n": "נמל יפו, בית המכולות", "t
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const map=L.map('map',{zoomSnap:0,zoomDelta:.5,bounceAtZoomLimits:false,maxBoundsViscosity:1,maxZoom:19.5,attributionControl:false,zoomControl:false,zoomAnimation:!calm,fadeAnimation:!calm});
 L.control.zoom({position:'topleft',zoomInTitle:'הגדלה',zoomOutTitle:'הקטנה'}).addTo(map);
-const All=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','leaflet-bar'),a=L.DomUtil.create('a','all',d);a.href='#';a.role='button';a.title='כל התחנות';a.setAttribute('aria-label','הצגת כל התחנות');a.innerHTML='<span class="t">כל התחנות</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';L.DomEvent.on(a,'click',e=>{L.DomEvent.stop(e);follow=false;shut();fit(!calm);button()});return d}});
+const All=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','leaflet-bar'),a=L.DomUtil.create('a','all',d);a.href='#';a.role='button';a.title='כל התחנות';a.setAttribute('aria-label','הצגת כל התחנות');a.innerHTML='<span class="t">כל התחנות</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';L.DomEvent.on(a,'click',e=>{L.DomEvent.stop(e);follow=false;now();shut();fit(!calm);button()});return d}});
 new All({position:'topleft'}).addTo(map);
 L.control.attribution({prefix:false,position:'topright'}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>').addTo(map);
 L.svgOverlay($('#base').content.firstElementChild,B,{interactive:false,className:'base'}).addTo(map);
 const stations=PTS.filter(p=>p.k),home=L.latLngBounds(stations.map(p=>p.p));
-let busy=false;
+let busy=false,past=null;
 const side=matchMedia('(min-width:900px),(orientation:landscape) and (max-height:520px)'),body=document.body.classList;
 const all=L.latLngBounds(B),over=()=>!side.matches&&body.contains('over'),big=()=>!side.matches&&!body.contains('over');
 const pad=()=>side.matches?L.point(52,110):L.point(48,60);
 // smallest zoom allowed now; reset first, because Leaflet clamps its answer to the current limits
 function least(){map.options.maxBounds=null;map.options.minZoom=0;const fill=map.getBoundsZoom(all,true)+.01;return big()?fill:Math.max(fill,map.getBoundsZoom(home,false,pad()))}
 function limit(){const z=least();if(map._loaded&&map.getZoom()<z)map.setZoom(z,{animate:false});map.setMinZoom(z)}
-function edges(next){const z=next??map.getZoom(),h=big()&&!$('#sheet').hidden?$('#sheet').offsetHeight-16:0,
+function edges(next){const z=next??map.getZoom(),s=$('#sheet').hidden?$('#era'):$('#sheet'),h=big()&&!s.hidden?s.offsetHeight-16:0,
   a=map.project(all.getSouthWest(),z).add([1,h-1]),b=map.project(all.getNorthEast(),z).add([-1,1]);o=L.latLngBounds(map.unproject(a,z),map.unproject(b,z));map.options.maxBounds=o;if(!next)map.panInsideBounds(o,{animate:false})}
 // keep the map edge to edge during a pinch too, not only after it
 for(const f of['_move','_animateZoom','_resetView']){const old=map[f];map[f]=function(c,z,...x){const b=this.options.maxBounds;return old.call(this,b&&this._loaded&&!busy?this._limitCenter(L.latLng(c),z,b):c,z,...x)}}
@@ -1754,7 +1762,7 @@ function grow(c,z){if(!over())return;busy=true;c=c||map.getCenter();z=z||map.get
 const start=()=>{if(side.matches)return fit(false);busy=true;body.remove('over');map.invalidateSize({animate:false,pan:false});const z=least();map.setView(L.latLngBounds(['2','3','4','ה'].map(k=>stations.find(p=>p.k==k).p)).getCenter(),z,{animate:false});map.setMinZoom(z);edges();busy=false};
 start();
 map.on('zoomend',()=>{if(busy)return;if(over()){if(map.getZoom()>map.getMinZoom()+.05)grow()}else edges()});
-side.addEventListener('change',()=>{shut();start()});
+side.addEventListener('change',()=>{now();shut();start()});
 const pic=(c,s)=>`<svg width="${s}" height="${s}" viewBox="-10 -10 20 20" aria-hidden="true">${ICONS[c]}</svg>`;
 let sel=null;
 for(const p of PTS){
@@ -1766,13 +1774,13 @@ $('nav').innerHTML=stations.map((p,i)=>`<button class="${p.c}" data-i="${i}" ari
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b){const p=stations[b.dataset.i];follow=false;open(p);go(p)}};
 function mark(){for(const p of PTS)p.m.getElement().classList.toggle('on',p==sel);document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',stations[i]==sel))}
 function open(p){grow(p.p,18);sel=p;$('#sheet h2').textContent=p.n;$('#sheet time').textContent=p.t||'';$('#sheet .t').hidden=!p.t;$('#sheet .d').textContent=p.d||'';$('#sheet .d').hidden=!p.d;
-  $('#sheet a').href='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+p.p.join('%2C');$('#sheet').hidden=false;$('.tools').hidden=true;legend(false);mark();edges();$('#sheet h2').focus({preventScroll:true});$('nav button[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});
+  $('#sheet a').href='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+p.p.join('%2C');$('#sheet').hidden=false;$('.tools').hidden=true;$('#era').hidden=true;legend(false);mark();edges();$('#sheet h2').focus({preventScroll:true});$('nav button[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});
   const q=map.latLngToContainerPoint(p.p),t=$('#sheet').offsetTop,wide=$('#sheet').offsetWidth+$('#sheet').offsetLeft+30,m=map.getSize();
   if(q.y>t-60&&q.x<wide||q.y<60||q.x<60||q.x>m.x-60)go(p)}
 function go(p){const z=Math.max(map.getZoom(),17.75),t=$('#sheet').offsetTop,m=map.getSize(),c=map.project(p.p,z).add(side.matches?[m.x<900?-($('#sheet').offsetWidth+12)/2:0,0]:[0,m.y/2-t/2]);edges(z);map.setView(map.unproject(c,z),z,{animate:!calm})}
-function shut(){sel=null;$('#sheet').hidden=true;$('.tools').hidden=false;mark();edges()}
+function shut(){sel=null;$('#sheet').hidden=true;$('#era').hidden=!past;$('.tools').hidden=false;mark();edges()}
 $('#sheet .x').onclick=()=>{const p=sel;shut();p?.m.getElement().focus({preventScroll:true})};map.on('click',()=>{shut();legend(false)});
-addEventListener('keydown',e=>{if(e.key=='Escape'){shut();legend(false)}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){if(sel)shut();else now();legend(false)}});
 const names={site:'אתר בדרך',view:'נקודת תצפית',wc:'שירותים',tap:'ברזייה',bus:'תחנת אוטובוס',info:'מידע לתיירים'};
 $('#legend ul').innerHTML=Object.keys(names).map(k=>`<li><span>${pic(k,26)}</span>${names[k]}</li>`).join('');
 function legend(on){$('#legend').hidden=!on;$('#leg').setAttribute('aria-expanded',on)}
@@ -1782,10 +1790,28 @@ const names2=()=>{const z=map.getZoom(),c=map.getContainer().classList;c.toggle(
 let sky=null;
 function drawn(){sky?.remove();sky=null;body.remove('sat');$('#sky').setAttribute('aria-pressed',false);$('#sky').textContent='לוויין'}
 $('#sky').onclick=()=>{legend(false);if(sky)return drawn();
-  let got=0,bad=0;const t=sky=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{bounds:B,minZoom:0,maxZoom:21,maxNativeZoom:L.Browser.retina?18:19,detectRetina:true,keepBuffer:3,attribution:'צילום: <a href="https://www.esri.com" target="_blank" rel="noopener noreferrer">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community'});
+  let got=0,bad=0;const t=sky=L.tileLayer(esri,{bounds:B,minZoom:0,maxZoom:21,maxNativeZoom:L.Browser.retina?18:19,detectRetina:true,keepBuffer:3,attribution:'צילום: <a href="https://www.esri.com" target="_blank" rel="noopener noreferrer">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community'});
   t.on('tileload',()=>{got++});t.on('load',()=>{if(sky==t&&got)body.add('sat')});
   t.on('tileerror',()=>{if(++bad>3&&!got&&sky==t){drawn();say('תמונת הלוויין לא נטענה. היא דורשת חיבור לאינטרנט, והמפה הרגילה ממשיכה לעבוד.')}});
   t.addTo(map);$('#sky').setAttribute('aria-pressed',true);$('#sky').textContent='מפה'};
+// Jaffa through the years: each old map is loaded only when its year is chosen, and lies on top of today's map
+const esri='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const YEARS=[{y:'1841',c:'מפה של חיל ההנדסה הבריטי',f:'years/1841.webp'},{y:'1918',c:'מפה של מחלקת המדידות המצרית. אוסף ערן לאור, הספרייה הלאומית',f:'years/1918.webp'},{y:'1930',c:'מפה של מחלקת המדידות המנדטורית',f:'years/1930.webp'},{y:'1949',c:'מפה של מחלקת המדידות של ישראל',f:'years/1949.webp'},{y:'2010',c:'צילום לוויין: Esri, DigitalGlobe',u:'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{z}/{y}/{x}',n:17},{y:'היום',c:'צילום לוויין: Esri, Vantor, Earthstar Geographics, and the GIS User Community',u:esri,n:L.Browser.retina?18:19}];
+for(const [n,z] of [['era',450],['ring',460]]){map.createPane(n).style.zIndex=z;map.getPane(n).style.pointerEvents='none'}
+const range=$('#era input'),clear=()=>1-range.value/100;let layers=[];
+$('#era .ys').innerHTML=YEARS.map(y=>`<button aria-pressed="false">${y.y}</button>`).join('');
+function year(i){const y=YEARS[i],o={pane:'era',opacity:clear()};past=y;range.value=0;o.opacity=1;
+  $('#era h2').textContent=y.y=='היום'?'היום, מהלוויין':y.y;$('#era .c').textContent=y.c;$('#era .a').textContent=y.u?'צילום '+y.y:y.y;
+  document.querySelectorAll('.ys button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
+  const l=y.u?L.tileLayer(y.u,{...o,bounds:B,minZoom:0,maxZoom:21,maxNativeZoom:y.n,detectRetina:y.n!=17,keepBuffer:3}):L.imageOverlay(y.f,B,o);let got=0,bad=0;
+  layers.push(l);l.on('tileload',()=>got++);l.on('load',()=>{if(past!=y||y.u&&!got)return;layers=layers.filter(m=>m==l||m.remove()&&0)});
+  l.on('error tileerror',()=>{if(past==y&&!got&&(!y.u||++bad>3)){bad=-99;say('השכבה של '+y.y+' לא נטענה. היא דורשת חיבור לאינטרנט.')}});l.addTo(map);tall()}
+function tall(){$('main').style.setProperty('--era',$('#era').offsetHeight+'px');edges()}
+function now(){if(!past)return;past=null;layers.forEach(l=>l.remove());layers=[];body.remove('past');$('#era').hidden=true;$('#then').setAttribute('aria-expanded',false);edges()}
+$('#then').onclick=()=>{legend(false);if(sky)drawn();grow();body.add('past');$('#era').hidden=false;$('#then').setAttribute('aria-expanded',true);year(0)};
+$('#era .ys').onclick=e=>{const b=e.target.closest('button');if(b)year([...b.parentNode.children].indexOf(b))};
+range.oninput=()=>layers.forEach(l=>l.setOpacity(clear()));
+$('#era .x').onclick=()=>{now();$('#then').focus({preventScroll:true})};
 // location: stays on this phone, nothing is sent anywhere
 let watch=null,follow=false,me,ring,told=false,timer;
 function say(t,keep){$('#msg span').textContent=t;$('#msg').hidden=false;clearTimeout(timer);if(!keep)timer=setTimeout(()=>$('#msg').hidden=true,6000)}
@@ -1793,7 +1819,7 @@ $('#msg .x').onclick=()=>$('#msg').hidden=true;
 function stop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;follow=false;me?.remove();ring?.remove();me=ring=null;button()}
 function button(){$('#gps').setAttribute('aria-pressed',watch!==null);$('#gps').textContent=watch===null?'המיקום שלי':me?(follow?'כיבוי המיקום':'חזרה למיקום שלי'):'מאתר מיקום…'}
 function seen(g){const c=g.coords,ll=[c.latitude,c.longitude];$('#msg').hidden=true;
-  if(!me){ring=L.circle(ll,{radius:c.accuracy,weight:1,color:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(map);me=L.marker(ll,{interactive:false,keyboard:false,alt:'המיקום שלי',zIndexOffset:2000,icon:L.divIcon({className:'me',iconSize:[20,20]})}).addTo(map)}
+  if(!me){ring=L.circle(ll,{pane:'ring',radius:c.accuracy,weight:1,color:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(map);me=L.marker(ll,{interactive:false,keyboard:false,alt:'המיקום שלי',zIndexOffset:2000,icon:L.divIcon({className:'me',iconSize:[20,20]})}).addTo(map)}
   me.setLatLng(ll);ring.setLatLng(ll).setRadius(c.accuracy);
   if(L.latLngBounds(B).contains(ll)){told=false;if(follow)grow(ll,17.5);if(follow)map.setView(ll,Math.max(map.getZoom(),17),{animate:!calm})}
   else if(!told){told=true;follow=false;say('המיקום שלך נמצא מחוץ לשטח המפה. אפשר ללחוץ על תחנה ולנווט אליה ב-Google Maps.')}
