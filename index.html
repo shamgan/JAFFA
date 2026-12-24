@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-iFP2iXMV91B0BWhVA0hhMqULzz2k7FkIIiEtufQFC88='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-j1X5xcuOhnecvBalcsIyPxiYRyxpMXwDDmE/6Q8D/PM='; style-src 'unsafe-inline'; img-src data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>יפו, מפת הסיור</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -694,6 +694,8 @@ main{position:relative;flex:1;min-height:0}
 .me{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px #1a73e8,0 1px 6px #0008}
 .tools{position:absolute;z-index:900;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 .tools button{pointer-events:auto;min-height:48px;border-radius:24px;border:0;padding:0 18px;font-weight:700;background:#fff;color:var(--g);box-shadow:0 2px 8px #0005}
+#sky[aria-pressed=true]{background:#23312d;color:#fff}.sat .base>:not(text){display:none}.sat #map{background:#2c3a33}
+@media(max-width:420px){.tools button{padding:0 14px}}.leaflet-control-attribution{font-size:11px;max-width:min(300px,72vw)}
 #gps{background:#1a62c4;color:#fff}#gps[aria-pressed=true]{background:#fff;color:#1a62c4;box-shadow:0 0 0 3px #1a62c4,0 2px 8px #0005}
 .card{position:absolute;z-index:1000;background:#fff;border-radius:14px;box-shadow:0 3px 18px #0006;padding:14px 16px}
 #sheet{left:10px;right:10px;bottom:10px;max-width:460px;margin:auto}
@@ -735,7 +737,7 @@ body:not(.over) .all{width:auto!important;display:flex;gap:6px;padding:0 10px;fo
 </style></head><body>
 <header><h1>יפו, מפת הסיור</h1><span dir="ltr">25.12.26</span></header>
 <main><div id="map" role="application" aria-label="מפת הסיור ביפו"></div>
-<div class="tools"><button id="gps" aria-pressed="false">המיקום שלי</button><button id="leg" aria-expanded="false" aria-controls="legend">מקרא</button></div>
+<div class="tools"><button id="gps" aria-pressed="false">המיקום שלי</button><button id="sky" aria-pressed="false">לוויין</button><button id="leg" aria-expanded="false" aria-controls="legend">מקרא</button></div>
 <div id="legend" class="card" hidden><ul></ul></div>
 <div id="msg" class="card" role="status" hidden><span></span><button class="x" aria-label="סגירת ההודעה">×</button></div>
 <section id="sheet" class="card" aria-live="polite" hidden><h2 tabindex="-1"></h2><p class="t"><time></time></p><p class="d"></p><a class="go" target="_blank" rel="noopener noreferrer">ניווט ב-Google Maps</a><button class="x" aria-label="סגירה">×</button></section>
@@ -1733,7 +1735,7 @@ L.control.zoom({position:'topleft',zoomInTitle:'הגדלה',zoomOutTitle:'הקט
 const All=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','leaflet-bar'),a=L.DomUtil.create('a','all',d);a.href='#';a.role='button';a.title='כל התחנות';a.setAttribute('aria-label','הצגת כל התחנות');a.innerHTML='<span class="t">כל התחנות</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';L.DomEvent.on(a,'click',e=>{L.DomEvent.stop(e);follow=false;shut();fit(!calm);button()});return d}});
 new All({position:'topleft'}).addTo(map);
 L.control.attribution({prefix:false,position:'topright'}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>').addTo(map);
-L.svgOverlay($('#base').content.firstElementChild,B,{interactive:false}).addTo(map);
+L.svgOverlay($('#base').content.firstElementChild,B,{interactive:false,className:'base'}).addTo(map);
 const stations=PTS.filter(p=>p.k),home=L.latLngBounds(stations.map(p=>p.p));
 let busy=false;
 const side=matchMedia('(min-width:900px),(orientation:landscape) and (max-height:520px)'),body=document.body.classList;
@@ -1776,6 +1778,14 @@ $('#legend ul').innerHTML=Object.keys(names).map(k=>`<li><span>${pic(k,26)}</spa
 function legend(on){$('#legend').hidden=!on;$('#leg').setAttribute('aria-expanded',on)}
 $('#leg').onclick=()=>legend($('#legend').hidden);
 const names2=()=>{const z=map.getZoom(),c=map.getContainer().classList;c.toggle('z0',z>=16.25);c.toggle('z1',z>=16.75);c.toggle('z2',z>=17.75)};map.on('zoomend',names2);
+// satellite view: tiles load from Esri only after the button is pressed; the drawn map stays until they arrive
+let sky=null;
+function drawn(){sky?.remove();sky=null;body.remove('sat');$('#sky').setAttribute('aria-pressed',false);$('#sky').textContent='לוויין'}
+$('#sky').onclick=()=>{legend(false);if(sky)return drawn();
+  let got=0,bad=0;const t=sky=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{bounds:B,minZoom:0,maxZoom:21,maxNativeZoom:L.Browser.retina?18:19,detectRetina:true,keepBuffer:3,attribution:'צילום: <a href="https://www.esri.com" target="_blank" rel="noopener noreferrer">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community'});
+  t.on('tileload',()=>{got++});t.on('load',()=>{if(sky==t&&got)body.add('sat')});
+  t.on('tileerror',()=>{if(++bad>3&&!got&&sky==t){drawn();say('תמונת הלוויין לא נטענה. היא דורשת חיבור לאינטרנט, והמפה הרגילה ממשיכה לעבוד.')}});
+  t.addTo(map);$('#sky').setAttribute('aria-pressed',true);$('#sky').textContent='מפה'};
 // location: stays on this phone, nothing is sent anywhere
 let watch=null,follow=false,me,ring,told=false,timer;
 function say(t,keep){$('#msg span').textContent=t;$('#msg').hidden=false;clearTimeout(timer);if(!keep)timer=setTimeout(()=>$('#msg').hidden=true,6000)}
