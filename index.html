@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-mEHO49BfCPRSXb5PCpd659VODDQeT3ZOleLKH9oQau8='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-iFP2iXMV91B0BWhVA0hhMqULzz2k7FkIIiEtufQFC88='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>יפו, מפת הסיור</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -726,12 +726,13 @@ nav small{display:block;grid-column:2;font-size:14px;color:#46554f}nav .br b{gri
 @media(orientation:landscape) and (max-height:520px){header{padding-block:4px}h1{font-size:17px}nav button{min-height:48px}#legend{bottom:66px;max-height:calc(100% - 74px);overflow:auto}#legend li{min-height:26px}}
 /* upright phone, start view: the whole map across the top, buttons under it, stations as a list */
 @media not all and (min-width:900px){@media (orientation:portrait),(min-height:521px){
+#sheet{left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;box-shadow:0 -2px 14px #0004}
 .over main{flex:none;height:calc(min(76vw,58dvh) + 64px)}.over #map{bottom:64px}.over .tools{bottom:8px}.over .all{display:none}
 .over nav{flex:1;min-height:0;flex-direction:column;overflow:hidden auto;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
 .over nav button{width:100%;grid-template-columns:auto 1fr auto;column-gap:12px;min-height:48px;flex:1 0 auto;max-height:72px}.over nav b{grid-row:auto}.over nav span{font-size:16px;white-space:normal}.over nav time{font-size:15px}
 body:not(.over) .all{width:auto!important;display:flex;gap:6px;padding:0 10px;font-size:15px!important;font-weight:700}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body class="over">
+</style></head><body>
 <header><h1>יפו, מפת הסיור</h1><span dir="ltr">25.12.26</span></header>
 <main><div id="map" role="application" aria-label="מפת הסיור ביפו"></div>
 <div class="tools"><button id="gps" aria-pressed="false">המיקום שלי</button><button id="leg" aria-expanded="false" aria-controls="legend">מקרא</button></div>
@@ -1729,25 +1730,29 @@ const PTS=[{"c": "st", "k": "1", "n": "נמל יפו, בית המכולות", "t
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const map=L.map('map',{zoomSnap:0,zoomDelta:.5,bounceAtZoomLimits:false,maxBoundsViscosity:1,maxZoom:19.5,attributionControl:false,zoomControl:false,zoomAnimation:!calm,fadeAnimation:!calm});
 L.control.zoom({position:'topleft',zoomInTitle:'הגדלה',zoomOutTitle:'הקטנה'}).addTo(map);
-const All=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','leaflet-bar'),a=L.DomUtil.create('a','all',d);a.href='#';a.role='button';a.title='כל המפה';a.setAttribute('aria-label','הצגת כל המפה');a.innerHTML='<span class="t">כל המפה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';L.DomEvent.on(a,'click',e=>{L.DomEvent.stop(e);follow=false;shut();fit(!calm);button()});return d}});
+const All=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','leaflet-bar'),a=L.DomUtil.create('a','all',d);a.href='#';a.role='button';a.title='כל התחנות';a.setAttribute('aria-label','הצגת כל התחנות');a.innerHTML='<span class="t">כל התחנות</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';L.DomEvent.on(a,'click',e=>{L.DomEvent.stop(e);follow=false;shut();fit(!calm);button()});return d}});
 new All({position:'topleft'}).addTo(map);
 L.control.attribution({prefix:false,position:'topright'}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>').addTo(map);
 L.svgOverlay($('#base').content.firstElementChild,B,{interactive:false}).addTo(map);
 const stations=PTS.filter(p=>p.k),home=L.latLngBounds(stations.map(p=>p.p));
+let busy=false;
 const side=matchMedia('(min-width:900px),(orientation:landscape) and (max-height:520px)'),body=document.body.classList;
 const all=L.latLngBounds(B),over=()=>!side.matches&&body.contains('over'),big=()=>!side.matches&&!body.contains('over');
 const pad=()=>side.matches?L.point(52,110):L.point(48,60);
 // smallest zoom allowed now; reset first, because Leaflet clamps its answer to the current limits
-function least(){map.setMaxBounds(null);map.options.minZoom=0;return map.getBoundsZoom(big()?all:home,big(),big()?L.point(0,0):pad())}
+function least(){map.options.maxBounds=null;map.options.minZoom=0;const fill=map.getBoundsZoom(all,true)+.01;return big()?fill:Math.max(fill,map.getBoundsZoom(home,false,pad()))}
 function limit(){const z=least();if(map._loaded&&map.getZoom()<z)map.setZoom(z,{animate:false});map.setMinZoom(z)}
-function edges(){let b=all;if(big()){const h=$('#sheet').hidden?0:$('#sheet').offsetHeight+20,z=map.getZoom(),sw=map.project(all.getSouthWest(),z).add([0,h]);b=L.latLngBounds(map.unproject(sw,z),all.getNorthEast())}else if(over())b=null;map.setMaxBounds(b)}
-let busy=false;
+function edges(next){const z=next??map.getZoom(),h=big()&&!$('#sheet').hidden?$('#sheet').offsetHeight-16:0,
+  a=map.project(all.getSouthWest(),z).add([1,h-1]),b=map.project(all.getNorthEast(),z).add([-1,1]);o=L.latLngBounds(map.unproject(a,z),map.unproject(b,z));map.options.maxBounds=o;if(!next)map.panInsideBounds(o,{animate:false})}
+// keep the map edge to edge during a pinch too, not only after it
+for(const f of['_move','_animateZoom','_resetView']){const old=map[f];map[f]=function(c,z,...x){const b=this.options.maxBounds;return old.call(this,b&&this._loaded&&!busy?this._limitCenter(L.latLng(c),z,b):c,z,...x)}}
 function fit(a){busy=true;if(!side.matches)body.add('over');map.invalidateSize({animate:false,pan:false});map.stop();const z=least(),p=side.matches?[0,15]:[0,0];map.setView(map.unproject(map.project(home.getCenter(),z).add(p),z),z,{animate:false});map.setMinZoom(z);edges();busy=false}
 // leave the start view: the map takes the whole screen and always fills it
 function grow(c,z){if(!over())return;busy=true;c=c||map.getCenter();z=z||map.getZoom();body.remove('over');map.invalidateSize({animate:false,pan:false});map.stop();const m=least();map.setView(c,Math.max(z,m),{animate:false});map.setMinZoom(m);edges();busy=false}
-fit(false);
+const start=()=>{if(side.matches)return fit(false);busy=true;body.remove('over');map.invalidateSize({animate:false,pan:false});const z=least();map.setView(L.latLngBounds(['2','3','4','ה'].map(k=>stations.find(p=>p.k==k).p)).getCenter(),z,{animate:false});map.setMinZoom(z);edges();busy=false};
+start();
 map.on('zoomend',()=>{if(busy)return;if(over()){if(map.getZoom()>map.getMinZoom()+.05)grow()}else edges()});
-side.addEventListener('change',()=>{shut();fit(false)});
+side.addEventListener('change',()=>{shut();start()});
 const pic=(c,s)=>`<svg width="${s}" height="${s}" viewBox="-10 -10 20 20" aria-hidden="true">${ICONS[c]}</svg>`;
 let sel=null;
 for(const p of PTS){
@@ -1762,7 +1767,7 @@ function open(p){grow(p.p,18);sel=p;$('#sheet h2').textContent=p.n;$('#sheet tim
   $('#sheet a').href='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+p.p.join('%2C');$('#sheet').hidden=false;$('.tools').hidden=true;legend(false);mark();edges();$('#sheet h2').focus({preventScroll:true});$('nav button[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});
   const q=map.latLngToContainerPoint(p.p),t=$('#sheet').offsetTop,wide=$('#sheet').offsetWidth+$('#sheet').offsetLeft+30,m=map.getSize();
   if(q.y>t-60&&q.x<wide||q.y<60||q.x<60||q.x>m.x-60)go(p)}
-function go(p){const z=Math.max(map.getZoom(),17.75),t=$('#sheet').offsetTop,m=map.getSize(),c=map.project(p.p,z).add(side.matches?[m.x<900?-($('#sheet').offsetWidth+12)/2:0,0]:[0,m.y/2-t/2]);map.setView(map.unproject(c,z),z,{animate:!calm})}
+function go(p){const z=Math.max(map.getZoom(),17.75),t=$('#sheet').offsetTop,m=map.getSize(),c=map.project(p.p,z).add(side.matches?[m.x<900?-($('#sheet').offsetWidth+12)/2:0,0]:[0,m.y/2-t/2]);edges(z);map.setView(map.unproject(c,z),z,{animate:!calm})}
 function shut(){sel=null;$('#sheet').hidden=true;$('.tools').hidden=false;mark();edges()}
 $('#sheet .x').onclick=()=>{const p=sel;shut();p?.m.getElement().focus({preventScroll:true})};map.on('click',()=>{shut();legend(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'){shut();legend(false)}});
