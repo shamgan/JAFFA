@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-n878QXmrzWdaB0q7ZNYQmvNflJD13aOtx2F3gtzzSvI='; style-src 'unsafe-inline'; img-src 'self' data: https://wayback.maptiles.arcgis.com https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-kiTsT9PzD/kd7n0E18OzUhSyrWfruU/pNdgYvxNXj1M='; style-src 'unsafe-inline'; img-src 'self' data: https://wayback.maptiles.arcgis.com https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>יפו, מפת הסיור</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -724,14 +724,15 @@ nav small{display:none}
 body{display:grid;grid-template:auto minmax(0,1fr)/minmax(230px,320px) minmax(0,1fr)}header{grid-column:1/-1}
 nav{grid-row:2;grid-column:1;flex-direction:column;overflow:hidden auto;padding:12px;border:0;border-left:1px solid #cdd8d2;scrollbar-width:thin}main{grid-row:2;grid-column:2}
 nav button{width:100%;grid-template-columns:auto 1fr;column-gap:12px;padding:8px 12px}nav time{justify-self:start;grid-column:2}nav span{white-space:normal}
-#sheet{right:auto;left:12px;bottom:12px;width:340px}#era{right:auto;left:12px;bottom:12px;width:380px;border-radius:14px;padding-bottom:10px}.past .tools{bottom:calc(var(--era,0px) + 22px)}}
+#sheet{right:auto;left:12px;bottom:12px;width:340px}#era{left:auto;right:12px;bottom:12px;width:min(340px,calc(100% - 24px));border-radius:14px;padding-bottom:10px}.past .tools{bottom:calc(var(--era,0px) + 22px)}}
 @media(min-width:900px) and (min-height:521px){
 header{padding:12px 24px}h1{font-size:26px}header span{font-size:18px}
 nav button{min-height:64px}nav button:hover{background:#fff;border-color:var(--g)}nav b{width:36px;height:36px;font-size:19px}nav span{font-size:17px}nav time{font-size:16px}
 nav small{display:block;grid-column:2;font-size:14px;color:#46554f}nav .br b{grid-row:span 3}
-#leg{display:none}#legend,#legend[hidden]{display:block!important;bottom:12px;right:12px;width:190px}.tools{right:auto;bottom:12px}#sheet{left:12px}.past .tools{bottom:calc(var(--era,0px) + 22px)}
+#leg{display:none}#legend,#legend[hidden]{display:block!important;bottom:12px;right:12px;width:190px}.tools{right:auto;bottom:12px}#sheet{left:12px}#era{right:214px}.past .tools{bottom:calc(var(--era,0px) + 22px)}
 .pt:hover b{transform:scale(1.1)}#gps:hover,a.go:hover{filter:brightness(1.1)}}
 @media(orientation:landscape) and (max-height:520px){header{padding-block:4px}h1{font-size:17px}nav button{min-height:48px}#legend{bottom:66px;max-height:calc(100% - 74px);overflow:auto}#legend li{min-height:26px}}
+@media(min-width:1100px) and (min-height:521px){.past .tools{bottom:12px}}
 /* upright phone, start view: the whole map across the top, buttons under it, stations as a list */
 @media not all and (min-width:900px){@media (orientation:portrait),(min-height:521px){
 #sheet{left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;box-shadow:0 -2px 14px #0004}
@@ -748,7 +749,7 @@ body:not(.over) .all{width:auto!important;display:flex;gap:6px;padding:0 10px;fo
 <div id="msg" class="card" role="status" hidden><span></span><button class="x" aria-label="סגירת ההודעה">×</button></div>
 <section id="sheet" class="card" aria-live="polite" hidden><h2 tabindex="-1"></h2><p class="t"><time></time></p><p class="d"></p><a class="go" target="_blank" rel="noopener noreferrer">ניווט ב-Google Maps</a><button class="x" aria-label="סגירה">×</button></section>
 <section id="era" class="card" aria-label="יפו לאורך השנים" hidden><h2></h2><p class="c"></p><div class="ys" role="group" aria-label="בחירת שנה"></div>
-<label class="f"><span class="a"></span><input type="range" min="0" max="100" value="0" aria-label="מעבר בין המפה הישנה למפה של היום"><span>המפה היום</span></label><button class="x" aria-label="סגירה וחזרה למפה">×</button></section>
+<label class="f"><span class="a"></span><input type="range" min="0" max="100" value="0" aria-label="מעבר בין התצלום למפה של היום"><span>המפה היום</span></label><button class="x" aria-label="סגירה וחזרה למפה">×</button></section>
 </main><nav aria-label="תחנות הסיור"></nav>
 <noscript>כדי לראות את המפה צריך להפעיל JavaScript בדפדפן.</noscript>
 <template id="base"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 626" preserveAspectRatio="none" aria-hidden="true"><rect width="880" height="626" fill="#ddeef0"/><path fill-rule="evenodd" fill="#f7f5ef" stroke-width="0.3" stroke="#c8d5d1" d="M 311.2 694.5 L 293.4 700.2 L 291.5 711.3 L 299.7 703.6 L 308.3 714.7 L 326.2 726 L 342.1 726 L 343.5 723.8 L 347.3 713.2 L 340.6 706 L 328.6 699.8 Z M 311.2 694.5 " transform="matrix(1, 0, 0, -1, -32, 726)"/>
@@ -1796,12 +1797,12 @@ $('#sky').onclick=()=>{legend(false);if(sky)return drawn();
   t.addTo(map);$('#sky').setAttribute('aria-pressed',true);$('#sky').textContent='מפה'};
 // Jaffa through the years: each old map is loaded only when its year is chosen, and lies on top of today's map
 const esri='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-const YEARS=[{y:'1841',c:'מפה של חיל ההנדסה הבריטי',f:'years/1841.webp'},{y:'1918',c:'מפה של מחלקת המדידות המצרית. אוסף ערן לאור, הספרייה הלאומית',f:'years/1918.webp'},{y:'1930',c:'מפה של מחלקת המדידות המנדטורית',f:'years/1930.webp'},{y:'1949',c:'מפה של מחלקת המדידות של ישראל',f:'years/1949.webp'},{y:'2010',c:'צילום לוויין: Esri, DigitalGlobe',u:'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{z}/{y}/{x}',n:17},{y:'היום',c:'צילום לוויין: Esri, Vantor, Earthstar Geographics, and the GIS User Community',u:esri,n:L.Browser.retina?18:19}];
+const YEARS=[{y:'1917',c:'תצלום אוויר גרמני, 27.11.1917. הארכיון הראשי של מדינת בוואריה, BayHStA, BS Pal. 86/c',f:'years/1917.webp'},{y:'2010',c:'צילום לוויין: Esri, DigitalGlobe',u:'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{z}/{y}/{x}',n:17},{y:'היום',c:'צילום לוויין: Esri, Vantor, Earthstar Geographics, and the GIS User Community',u:esri,n:L.Browser.retina?18:19}];
 for(const [n,z] of [['era',450],['ring',460]]){map.createPane(n).style.zIndex=z;map.getPane(n).style.pointerEvents='none'}
 const range=$('#era input'),clear=()=>1-range.value/100;let layers=[];
 $('#era .ys').innerHTML=YEARS.map(y=>`<button aria-pressed="false">${y.y}</button>`).join('');
 function year(i){const y=YEARS[i],o={pane:'era',opacity:clear()};past=y;range.value=0;o.opacity=1;
-  $('#era h2').textContent=y.y=='היום'?'היום, מהלוויין':y.y;$('#era .c').textContent=y.c;$('#era .a').textContent=y.u?'צילום '+y.y:y.y;
+  $('#era h2').textContent=y.y=='היום'?'היום, מהלוויין':y.y;$('#era .c').textContent=y.c;$('#era .a').textContent=y.y=='היום'?'צילום היום':'צילום '+y.y;
   document.querySelectorAll('.ys button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
   const l=y.u?L.tileLayer(y.u,{...o,bounds:B,minZoom:0,maxZoom:21,maxNativeZoom:y.n,detectRetina:y.n!=17,keepBuffer:3}):L.imageOverlay(y.f,B,o);let got=0,bad=0;
   layers.push(l);l.on('tileload',()=>got++);l.on('load',()=>{if(past!=y||y.u&&!got)return;layers=layers.filter(m=>m==l||m.remove()&&0)});
