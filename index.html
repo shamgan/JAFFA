@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-vnK0U9XJcqguKZwEFnK9InP+B39sUELVrW5CMFDH13o='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3HH4pogLw8ob2fqNxfGvSMcC3FELCngkCgfF/u186TU=' 'sha256-mEHO49BfCPRSXb5PCpd659VODDQeT3ZOleLKH9oQau8='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>יפו, מפת הסיור</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -710,7 +710,7 @@ nav b{grid-row:span 2;width:28px;height:28px;border-radius:50%;display:grid;plac
 nav span{font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap}nav time{direction:ltr;font-weight:600;font-size:13px;line-height:1.2}
 .leaflet-control-attribution{direction:ltr}.leaflet-top{z-index:800}
 nav small{display:none}
-.all{font-size:0!important}.all svg{width:22px;height:44px}
+.all{font-size:0!important}.all .t{color:var(--g)}.all svg{width:22px;height:44px}
 /* side panel: computers, large tablets, and phones held sideways */
 @media(min-width:900px),(orientation:landscape) and (max-height:520px){
 body{display:grid;grid-template:auto minmax(0,1fr)/minmax(230px,320px) minmax(0,1fr)}header{grid-column:1/-1}
@@ -724,8 +724,14 @@ nav small{display:block;grid-column:2;font-size:14px;color:#46554f}nav .br b{gri
 #leg{display:none}#legend,#legend[hidden]{display:block!important;bottom:12px;right:12px;width:190px}.tools{right:auto;bottom:12px}#sheet{left:12px}
 .pt:hover b{transform:scale(1.1)}#gps:hover,a.go:hover{filter:brightness(1.1)}}
 @media(orientation:landscape) and (max-height:520px){header{padding-block:4px}h1{font-size:17px}nav button{min-height:48px}#legend{bottom:66px;max-height:calc(100% - 74px);overflow:auto}#legend li{min-height:26px}}
+/* upright phone, start view: the whole map across the top, buttons under it, stations as a list */
+@media not all and (min-width:900px){@media (orientation:portrait),(min-height:521px){
+.over main{flex:none;height:calc(min(76vw,58dvh) + 64px)}.over #map{bottom:64px}.over .tools{bottom:8px}.over .all{display:none}
+.over nav{flex:1;min-height:0;flex-direction:column;overflow:hidden auto;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+.over nav button{width:100%;grid-template-columns:auto 1fr auto;column-gap:12px;min-height:48px;flex:1 0 auto;max-height:72px}.over nav b{grid-row:auto}.over nav span{font-size:16px;white-space:normal}.over nav time{font-size:15px}
+body:not(.over) .all{width:auto!important;display:flex;gap:6px;padding:0 10px;font-size:15px!important;font-weight:700}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
+</style></head><body class="over">
 <header><h1>יפו, מפת הסיור</h1><span dir="ltr">25.12.26</span></header>
 <main><div id="map" role="application" aria-label="מפת הסיור ביפו"></div>
 <div class="tools"><button id="gps" aria-pressed="false">המיקום שלי</button><button id="leg" aria-expanded="false" aria-controls="legend">מקרא</button></div>
@@ -1721,16 +1727,27 @@ nav small{display:block;grid-column:2;font-size:14px;color:#46554f}nav .br b{gri
 <script>{
 const PTS=[{"c": "st", "k": "1", "n": "נמל יפו, בית המכולות", "t": "09:20–09:55", "d": "", "p": [32.051521, 34.748723]}, {"c": "st", "k": "2", "n": "כנסיית סנט פטרוס", "t": "10:05–10:35", "d": "", "p": [32.054717, 34.752146]}, {"c": "st", "k": "3", "n": "גן הפסגה", "t": "10:40–11:10", "d": "", "p": [32.054154, 34.753197]}, {"c": "br", "k": "ה", "n": "הפסקה", "t": "11:10–11:40", "d": "רחוב הצורפים, אוכל וחנויות בסביבה", "p": [32.053731, 34.753669]}, {"c": "st", "k": "4", "n": "רובע האמנים", "t": "11:50–12:30", "d": "", "p": [32.053399, 34.751846]}, {"c": "st", "k": "5", "n": "מסגד מחמודיה והסביל", "t": "12:40–13:15", "d": "", "p": [32.054945, 34.755542]}, {"c": "st", "k": "6", "n": "מגדל השעון", "t": "13:25–13:55", "d": "", "p": [32.054945, 34.756282]}, {"c": "site", "n": "גשר המשאלות", "p": [32.054237, 34.752602]}, {"c": "site", "n": "מזרקת המזלות", "p": [32.0545, 34.75169]}, {"c": "site", "n": "שער רעמסס", "p": [32.053682, 34.752943]}, {"c": "site", "n": "עץ התפוז המרחף", "p": [32.053073, 34.752833]}, {"c": "site", "n": "מוזיאון אילנה גור", "p": [32.053305, 34.751406]}, {"c": "site", "n": "המוזיאון לעתיקות יפו", "p": [32.054646, 34.754211]}, {"c": "site", "n": "מסגד הים", "p": [32.055437, 34.752833]}, {"c": "site", "n": "תותחי נפוליאון", "p": [32.055241, 34.754125]}, {"c": "site", "n": "מגדלור יפו", "p": [32.0536, 34.750451]}, {"c": "site", "n": "שוק הפשפשים", "p": [32.053546, 34.756287]}, {"c": "view", "n": "נקודת תצפית", "p": [32.054228, 34.753095]}, {"c": "view", "n": "נקודת תצפית", "p": [32.055282, 34.753983]}, {"c": "view", "n": "נקודת תצפית", "p": [32.054109, 34.751202]}, {"c": "wc", "n": "שירותים", "p": [32.051167, 34.749002]}, {"c": "wc", "n": "שירותים", "p": [32.05479, 34.753154]}, {"c": "wc", "n": "שירותים", "p": [32.05255, 34.749909]}, {"c": "wc", "n": "שירותים", "p": [32.053705, 34.75139]}, {"c": "wc", "n": "שירותים", "p": [32.053218, 34.755483]}, {"c": "wc", "n": "שירותים", "p": [32.052891, 34.756647]}, {"c": "tap", "n": "ברזייה", "p": [32.052286, 34.749668]}, {"c": "tap", "n": "ברזייה", "p": [32.051068, 34.749453]}, {"c": "tap", "n": "ברזייה", "p": [32.05375, 34.751411]}, {"c": "tap", "n": "ברזייה", "p": [32.054964, 34.754265]}, {"c": "tap", "n": "ברזייה", "p": [32.055332, 34.754195]}, {"c": "tap", "n": "ברזייה", "p": [32.052886, 34.755284]}, {"c": "bus", "n": "תחנת אוטובוס", "p": [32.05405, 34.755348]}, {"c": "bus", "n": "תחנת אוטובוס", "p": [32.053687, 34.754989]}, {"c": "bus", "n": "תחנת אוטובוס", "p": [32.052191, 34.750338]}, {"c": "bus", "n": "תחנת אוטובוס", "p": [32.051822, 34.750268]}, {"c": "bus", "n": "תחנת אוטובוס", "p": [32.052345, 34.753208]}, {"c": "bus", "n": "תחנת אוטובוס", "p": [32.051927, 34.753063]}, {"c": "bus", "n": "תחנת אוטובוס", "p": [32.054969, 34.756352]}, {"c": "info", "n": "מידע לתיירים", "p": [32.055169, 34.756816]}],ICONS={"wc": "<rect x=\"-9\" y=\"-6.5\" width=\"18\" height=\"13\" rx=\"2.5\" fill=\"#2f6f84\" stroke=\"#fff\"/><text y=\".3\" style=\"font-size:9px;font-weight:700;fill:#fff\">WC</text>", "tap": "<circle r=\"7\" fill=\"#2b7bb9\" stroke=\"#fff\"/><path d=\"M0-4.6C2.2-1.6 3.2-.2 3.2 1.4A3.2 3.2 0 0 1-3.2 1.4C-3.2-.2-2.2-1.6 0-4.6Z\" fill=\"#fff\"/>", "bus": "<rect x=\"-7\" y=\"-7\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#3d4f59\" stroke=\"#fff\"/><rect x=\"-4.3\" y=\"-4.6\" width=\"8.6\" height=\"8\" rx=\"1.3\" fill=\"#fff\"/><rect x=\"-3.3\" y=\"-3.4\" width=\"6.6\" height=\"3.2\" fill=\"#3d4f59\"/><rect x=\"-3.6\" y=\"3\" width=\"1.9\" height=\"1.8\" fill=\"#fff\"/><rect x=\"1.7\" y=\"3\" width=\"1.9\" height=\"1.8\" fill=\"#fff\"/>", "view": "<circle r=\"7.6\" fill=\"#6a3f86\" stroke=\"#fff\"/><path d=\"M-5 0Q0-5.4 5 0 0 5.4-5 0Z\" fill=\"#fff\"/><circle r=\"1.9\" fill=\"#6a3f86\"/>", "info": "<circle r=\"7\" fill=\"#fff\" stroke=\"#194d47\" stroke-width=\"1.6\"/><path d=\"M-1.1-1.2H1.1V4H-1.1Z\" fill=\"#194d47\"/><circle cy=\"-3.4\" r=\"1.3\" fill=\"#194d47\"/>", "site": "<circle r=\"4.4\" fill=\"#8c3420\" stroke=\"#fff\"/>"},B=[[32.056308, 34.747401], [32.050401, 34.7572]],$=q=>document.querySelector(q);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const map=L.map('map',{zoomSnap:.25,zoomDelta:.5,bounceAtZoomLimits:false,maxBoundsViscosity:1,maxZoom:19.5,maxBounds:L.latLngBounds(B).pad(.35),attributionControl:false,zoomControl:false,zoomAnimation:!calm,fadeAnimation:!calm});
+const map=L.map('map',{zoomSnap:0,zoomDelta:.5,bounceAtZoomLimits:false,maxBoundsViscosity:1,maxZoom:19.5,attributionControl:false,zoomControl:false,zoomAnimation:!calm,fadeAnimation:!calm});
 L.control.zoom({position:'topleft',zoomInTitle:'הגדלה',zoomOutTitle:'הקטנה'}).addTo(map);
-const All=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','leaflet-bar'),a=L.DomUtil.create('a','all',d);a.href='#';a.role='button';a.title='כל המפה';a.setAttribute('aria-label','הצגת כל המפה');a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';L.DomEvent.on(a,'click',e=>{L.DomEvent.stop(e);follow=false;shut();fit(!calm);button()});return d}});
+const All=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','leaflet-bar'),a=L.DomUtil.create('a','all',d);a.href='#';a.role='button';a.title='כל המפה';a.setAttribute('aria-label','הצגת כל המפה');a.innerHTML='<span class="t">כל המפה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';L.DomEvent.on(a,'click',e=>{L.DomEvent.stop(e);follow=false;shut();fit(!calm);button()});return d}});
 new All({position:'topleft'}).addTo(map);
 L.control.attribution({prefix:false,position:'topright'}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>').addTo(map);
 L.svgOverlay($('#base').content.firstElementChild,B,{interactive:false}).addTo(map);
 const stations=PTS.filter(p=>p.k),home=L.latLngBounds(stations.map(p=>p.p));
-const fit=a=>map.fitBounds(home,{paddingTopLeft:[26,40],paddingBottomRight:[26,70],animate:a});
-// the view of all stations is the smallest one allowed, on every screen size
-const limit=()=>map.setMinZoom(map.getBoundsZoom(home,false,L.point(52,110)));fit(false);limit();
+const side=matchMedia('(min-width:900px),(orientation:landscape) and (max-height:520px)'),body=document.body.classList;
+const all=L.latLngBounds(B),over=()=>!side.matches&&body.contains('over'),big=()=>!side.matches&&!body.contains('over');
+const pad=()=>side.matches?L.point(52,110):L.point(48,60);
+// smallest zoom allowed now; reset first, because Leaflet clamps its answer to the current limits
+function least(){map.setMaxBounds(null);map.options.minZoom=0;return map.getBoundsZoom(big()?all:home,big(),big()?L.point(0,0):pad())}
+function limit(){const z=least();if(map._loaded&&map.getZoom()<z)map.setZoom(z,{animate:false});map.setMinZoom(z)}
+function edges(){let b=all;if(big()){const h=$('#sheet').hidden?0:$('#sheet').offsetHeight+20,z=map.getZoom(),sw=map.project(all.getSouthWest(),z).add([0,h]);b=L.latLngBounds(map.unproject(sw,z),all.getNorthEast())}else if(over())b=null;map.setMaxBounds(b)}
+let busy=false;
+function fit(a){busy=true;if(!side.matches)body.add('over');map.invalidateSize({animate:false,pan:false});map.stop();const z=least(),p=side.matches?[0,15]:[0,0];map.setView(map.unproject(map.project(home.getCenter(),z).add(p),z),z,{animate:false});map.setMinZoom(z);edges();busy=false}
+// leave the start view: the map takes the whole screen and always fills it
+function grow(c,z){if(!over())return;busy=true;c=c||map.getCenter();z=z||map.getZoom();body.remove('over');map.invalidateSize({animate:false,pan:false});map.stop();const m=least();map.setView(c,Math.max(z,m),{animate:false});map.setMinZoom(m);edges();busy=false}
+fit(false);
+map.on('zoomend',()=>{if(busy)return;if(over()){if(map.getZoom()>map.getMinZoom()+.05)grow()}else edges()});
+side.addEventListener('change',()=>{shut();fit(false)});
 const pic=(c,s)=>`<svg width="${s}" height="${s}" viewBox="-10 -10 20 20" aria-hidden="true">${ICONS[c]}</svg>`;
 let sel=null;
 for(const p of PTS){
@@ -1739,12 +1756,14 @@ for(const p of PTS){
   p.m.getElement().setAttribute('aria-label',p.n+(p.t?', '+p.t:''));
 }
 $('nav').innerHTML=stations.map((p,i)=>`<button class="${p.c}" data-i="${i}" aria-pressed="false"><b>${p.k}</b><span>${p.n}</span><time>${p.t}</time>${p.d?`<small>${p.d}</small>`:''}</button>`).join('');
-$('nav').onclick=e=>{const b=e.target.closest('button');if(b){const p=stations[b.dataset.i];follow=false;map.setView(p.p,Math.max(map.getZoom(),17.5),{animate:!calm});open(p)}};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){const p=stations[b.dataset.i];follow=false;open(p);go(p)}};
 function mark(){for(const p of PTS)p.m.getElement().classList.toggle('on',p==sel);document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',stations[i]==sel))}
-function open(p){sel=p;$('#sheet h2').textContent=p.n;$('#sheet time').textContent=p.t||'';$('#sheet .t').hidden=!p.t;$('#sheet .d').textContent=p.d||'';$('#sheet .d').hidden=!p.d;
-  $('#sheet a').href='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+p.p.join('%2C');$('#sheet').hidden=false;$('.tools').hidden=true;legend(false);mark();$('#sheet h2').focus({preventScroll:true});$('nav button[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});
-  const y=map.latLngToContainerPoint(p.p).y,top=$('#sheet').offsetTop,x=map.latLngToContainerPoint(p.p).x;if(y>top-50&&x<$('#sheet').offsetLeft+$('#sheet').offsetWidth+30)map.panBy([0,y-top+90],{animate:!calm})}
-function shut(){sel=null;$('#sheet').hidden=true;$('.tools').hidden=false;mark()}
+function open(p){grow(p.p,18);sel=p;$('#sheet h2').textContent=p.n;$('#sheet time').textContent=p.t||'';$('#sheet .t').hidden=!p.t;$('#sheet .d').textContent=p.d||'';$('#sheet .d').hidden=!p.d;
+  $('#sheet a').href='https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+p.p.join('%2C');$('#sheet').hidden=false;$('.tools').hidden=true;legend(false);mark();edges();$('#sheet h2').focus({preventScroll:true});$('nav button[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'});
+  const q=map.latLngToContainerPoint(p.p),t=$('#sheet').offsetTop,wide=$('#sheet').offsetWidth+$('#sheet').offsetLeft+30,m=map.getSize();
+  if(q.y>t-60&&q.x<wide||q.y<60||q.x<60||q.x>m.x-60)go(p)}
+function go(p){const z=Math.max(map.getZoom(),17.75),t=$('#sheet').offsetTop,m=map.getSize(),c=map.project(p.p,z).add(side.matches?[m.x<900?-($('#sheet').offsetWidth+12)/2:0,0]:[0,m.y/2-t/2]);map.setView(map.unproject(c,z),z,{animate:!calm})}
+function shut(){sel=null;$('#sheet').hidden=true;$('.tools').hidden=false;mark();edges()}
 $('#sheet .x').onclick=()=>{const p=sel;shut();p?.m.getElement().focus({preventScroll:true})};map.on('click',()=>{shut();legend(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'){shut();legend(false)}});
 const names={site:'אתר בדרך',view:'נקודת תצפית',wc:'שירותים',tap:'ברזייה',bus:'תחנת אוטובוס',info:'מידע לתיירים'};
@@ -1761,7 +1780,7 @@ function button(){$('#gps').setAttribute('aria-pressed',watch!==null);$('#gps').
 function seen(g){const c=g.coords,ll=[c.latitude,c.longitude];$('#msg').hidden=true;
   if(!me){ring=L.circle(ll,{radius:c.accuracy,weight:1,color:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(map);me=L.marker(ll,{interactive:false,keyboard:false,alt:'המיקום שלי',zIndexOffset:2000,icon:L.divIcon({className:'me',iconSize:[20,20]})}).addTo(map)}
   me.setLatLng(ll);ring.setLatLng(ll).setRadius(c.accuracy);
-  if(L.latLngBounds(B).contains(ll)){told=false;if(follow)map.setView(ll,Math.max(map.getZoom(),17),{animate:!calm})}
+  if(L.latLngBounds(B).contains(ll)){told=false;if(follow)grow(ll,17.5);if(follow)map.setView(ll,Math.max(map.getZoom(),17),{animate:!calm})}
   else if(!told){told=true;follow=false;say('המיקום שלך נמצא מחוץ לשטח המפה. אפשר ללחוץ על תחנה ולנווט אליה ב-Google Maps.')}
   button()}
 function lost(e){if(e.code==1){stop();say('הגישה למיקום חסומה. צריך לאשר לדפדפן גישה למיקום בהגדרות הטלפון, ואז ללחוץ שוב.',true)}else say('אין כרגע קליטת מיקום. המפה תתעדכן כשהקליטה תחזור.')}
@@ -1773,5 +1792,5 @@ $('#gps').onclick=()=>{legend(false);
   button()};
 map.on('dragstart',()=>{if(follow){follow=false;button()}});
 names2();
-new ResizeObserver(()=>{map.invalidateSize();limit()}).observe($('#map'));
+new ResizeObserver(()=>{if(busy)return;map.invalidateSize();if(over()||side.matches&&!sel)fit(false);else{limit();edges()}}).observe($('#map'));
 }</script></body></html>
